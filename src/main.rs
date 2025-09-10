@@ -18,7 +18,10 @@ fn main() {
             let NodeHandle {
                 node,
                 node_exit_future,
-            } = builder.node(EthereumNode::default()).launch_with_debug_capabilities().await?;
+            } = builder
+                .node(EthereumNode::default())
+                .launch_with_debug_capabilities()
+                .await?;
 
             let data_dir = node.data_dir.data_dir().to_path_buf();
             info!("Node data directory: {:?}", data_dir);
@@ -48,9 +51,7 @@ fn main() {
                         (
                             wallet.address(),
                             wallet.clone(),
-                            rpc_handle
-                                .eth_http_provider_with_wallet(wallet)
-                                .unwrap(),
+                            rpc_handle.eth_http_provider_with_wallet(wallet).unwrap(),
                         )
                     })
                     .collect::<Vec<_>>();
