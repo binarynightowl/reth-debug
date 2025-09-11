@@ -9,7 +9,6 @@ use reth_ethereum::node::builder::NodeHandle;
 use reth_ethereum_cli::{Cli, chainspec::EthereumChainSpecParser};
 use reth_tracing::tracing::info;
 use reth_transaction_pool::TransactionPool;
-
 fn main() {
     let args = vec!["reth-debug", "node", "--dev", "--dev.block-time", "1sec"];
 
@@ -91,4 +90,5 @@ fn main() {
             node_exit_future.await
         })
         .unwrap();
+
 }
