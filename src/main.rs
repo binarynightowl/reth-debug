@@ -16,6 +16,7 @@ use reth_tracing::tracing::info;
 use reth_tracing::tracing_subscriber;
 use reth_transaction_pool::TransactionPool;
 use std::sync::Arc;
+use reth_db::test_utils::TempDatabase;
 use tracing_subscriber::EnvFilter;
 
 fn eth_payload_attributes(timestamp: u64) -> EthPayloadBuilderAttributes {
@@ -59,7 +60,6 @@ async fn main() -> eyre::Result<()> {
         });
 
     let tasks = TaskManager::current();
-
     // Use NodeBuilder::testing_node to create a node with temporary database
     let NodeHandle { node, .. } = NodeBuilder::new(node_config)
         .testing_node(tasks.executor())
@@ -120,7 +120,7 @@ async fn main() -> eyre::Result<()> {
     ctx.advance_block().await?;
 
     info!("Waiting 3 seconds...");
-    tokio::time::sleep(std::time::Duration::from_secs(3)).await;
+    tokio::time::sleep(std::time::Duration::from_secs(30)).await;
 
     Ok(())
 }

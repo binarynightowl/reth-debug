@@ -15,20 +15,20 @@ eyre = "0.6"
 serde_json = "1.0.143"
 
 # git dependencies
-reth-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["full", "cli", "exex", "test-utils"] }
-reth-node-core = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["asm-keccak", "jemalloc"] }
-reth-node-metrics = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["jemalloc"] }
-reth-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["asm-keccak"] }
-reth-ethereum-cli = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["asm-keccak", "jemalloc"] }
-reth-node-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["asm-keccak"] }
-reth-cli = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
-reth-cli-util = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["jemalloc"] }
-reth-tracing = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
-reth-exex-test-utils = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
-reth-transaction-pool = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
-reth-e2e-test-utils = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
-reth-ethereum-engine-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
-reth-db = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["test-utils"] }
+reth-ethereum = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase", features = ["full", "cli", "exex", "test-utils"] }
+reth-node-core = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase", features = ["asm-keccak", "jemalloc"] }
+reth-node-metrics = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase", features = ["jemalloc"] }
+reth-primitives = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase", features = ["asm-keccak"] }
+reth-ethereum-cli = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase", features = ["asm-keccak", "jemalloc"] }
+reth-node-ethereum = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase", features = ["asm-keccak"] }
+reth-cli = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase"}
+reth-cli-util = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase", features = ["jemalloc"] }
+reth-tracing = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase"}
+reth-exex-test-utils = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase"}
+reth-transaction-pool = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase"}
+reth-e2e-test-utils = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase"}
+reth-ethereum-engine-primitives = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase"}
+reth-db = { git = "https://github.com/eth-prism/reth", branch = "fix-TempDatabase", features = ["test-utils"] }
 
 
 [lints]
