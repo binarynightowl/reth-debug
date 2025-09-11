@@ -6298,6 +6298,7 @@ dependencies = [
  "log",
  "reth-cli",
  "reth-cli-util",
+ "reth-db",
  "reth-e2e-test-utils",
  "reth-ethereum",
  "reth-ethereum-cli",
