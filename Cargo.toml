@@ -10,6 +10,9 @@ tokio = { version = "1.44.2", features = ["full", "signal"] }
 clap = { version = "4", features = ["derive"] }
 alloy = { version = "1.0.30", features = ["full", "signer-mnemonic"] }
 tracing = "0.1.41"
+log = "0.4.28"
+eyre = "0.6"
+serde_json = "1.0.143"
 
 # git dependencies
 reth-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["full", "cli", "exex", "test-utils"] }
@@ -18,13 +21,14 @@ reth-node-metrics = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0
 reth-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["asm-keccak"] }
 reth-ethereum-cli = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["asm-keccak", "jemalloc"] }
 reth-node-ethereum = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["asm-keccak"] }
+reth-cli = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
 reth-cli-util = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0", features = ["jemalloc"] }
 reth-tracing = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
 reth-exex-test-utils = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
 reth-transaction-pool = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
 reth-e2e-test-utils = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
-log = "0.4.28"
-eyre = "0.6"
+reth-ethereum-engine-primitives = { git = "https://github.com/paradigmxyz/reth", tag = "v1.7.0" }
+
 
 [lints]
 rust.missing_debug_implementations = "warn"

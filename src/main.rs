@@ -1,15 +1,69 @@
 //! A simple reth node that can be used for testing.
 
+use std::sync::Arc;
+use alloy::primitives::{Address, B256};
 use alloy::primitives::utils::format_ether;
 use alloy::providers::Provider;
+use alloy::rpc::types::engine::PayloadAttributes;
 use alloy::signers::local::{MnemonicBuilder, coins_bip39::English};
 use clap::Parser;
-use reth_ethereum::node::EthereumNode;
+use reth_e2e_test_utils::node::NodeTestContext;
+use reth_e2e_test_utils::testsuite::TestBuilder;
+use reth_e2e_test_utils::testsuite::actions::ProduceBlocks;
+use reth_e2e_test_utils::testsuite::setup::{NetworkSetup, Setup};
+use reth_ethereum::chainspec::{ChainSpecBuilder, MAINNET};
 use reth_ethereum::node::builder::NodeHandle;
+use reth_ethereum::node::{EthEngineTypes, EthereumNode};
+use reth_ethereum::tasks::TaskManager;
 use reth_ethereum_cli::{Cli, chainspec::EthereumChainSpecParser};
+use reth_ethereum_engine_primitives::EthPayloadBuilderAttributes;
 use reth_tracing::tracing::info;
 use reth_transaction_pool::TransactionPool;
+use reth_cli::chainspec::parse_genesis;
+
+async fn setup_test_boilerplate() -> eyre::Result<(TaskManager, Arc<EthereumChainSpec>)> {
+    let tasks = TaskManager::current();
+
+    let genesis_path = concat!(env!("CARGO_MANIFEST_DIR"), "/tests/fixtures/eth-genesis.json");
+    let genesis_json = std::fs::read_to_string(genesis_path).expect("Failed to read genesis file");
+    let genesis = parse_genesis(&genesis_json).expect("Failed to parse genesis");
+    let chain_spec = Arc::new(EthereumChainSpecParser::from(genesis));
+
+    Ok((tasks, chain_spec))
+}
+
+fn eth_payload_attributes(timestamp: u64) -> EthPayloadBuilderAttributes {
+    let attributes = PayloadAttributes {
+        timestamp,
+        prev_randao: B256::ZERO,
+        suggested_fee_recipient: Address::ZERO,
+        withdrawals: Some(vec![]),
+        parent_beacon_block_root: Some(B256::ZERO),
+    };
+    EthPayloadBuilderAttributes::new(B256::ZERO, attributes)
+}
+
+
 fn main() {
+    // let setup = Setup::default()
+    //     .with_chain_spec(Arc::new(
+    //         ChainSpecBuilder::default()
+    //             .chain(MAINNET.chain)
+    //             .genesis(serde_json::from_str(include_str!("genesis.json")).unwrap())
+    //             .cancun_activated()
+    //             .build(),
+    //     ))
+    //     .with_network(NetworkSetup::single_node());
+    //
+    // let test = TestBuilder::new()
+    //     .with_setup(setup)
+    //     .with_action(ProduceBlocks::<EthEngineTypes>::new(5))
+    //     .with_action(ProduceBlocks::<EthEngineTypes>::new(2));
+    //
+    // test.run::<EthereumNode>().await?;
+    //
+    // Ok(())
+
     let args = vec!["reth-debug", "node", "--dev", "--dev.block-time", "1sec"];
 
     Cli::<EthereumChainSpecParser>::parse_from(args)
@@ -86,6 +140,9 @@ fn main() {
                     );
                 }
             }));
+
+            let mut ctx = NodeTestContext::new(node, eth_payload_attributes).await?;
+
 
             node_exit_future.await
         })
